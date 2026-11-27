@@ -1,0 +1,40 @@
+{"amount": 2373.93, "order_id": 1, "qty": 5, "status": "new", "updated_at": "2026-06-01T11:17:25Z"}
+{"amount": 4279.06, "note": "fragile", "order_id": 2, "qty": 42, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:16:22Z"}
+{"amount": 2041.24, "note": "fragile", "order_id": 3, "qty": 32, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:22:53Z"}
+{"amount": 1842.59, "note": null, "order_id": 4, "qty": 48, "status": "closed", "updated_at": "2026-06-01T11:46:04Z"}
+{"amount": 3631.91, "note": "rush", "order_id": 5, "qty": 92, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:07:14Z"}
+{"amount": 1829.42, "note": null, "order_id": 6, "qty": 5, "status": "closed", "updated_at": "2026-06-01T11:31:35Z"}
+{"amount": 2295.4, "note": "gift", "order_id": 7, "qty": 24, "shipped": true, "status": "new", "updated_at": "2026-06-01T11:50:56Z"}
+{"amount": 3862.77, "order_id": 8, "qty": 52, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:18:41Z"}
+{"amount": 4166.57, "note": "rush", "order_id": 9, "qty": 91, "status": "new", "updated_at": "2026-06-01T11:24:05Z"}
+{"amount": 3230.08, "note": "fragile", "order_id": 10, "qty": 6, "status": "closed", "updated_at": "2026-06-01T11:23:40Z"}
+{"amount": 3209.65, "order_id": 11, "qty": 36, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:12:17Z"}
+{"amount": 3303.61, "note": null, "order_id": 12, "qty": 73, "status": "active", "updated_at": "2026-06-01T11:38:00Z"}
+{"amount": 1468.27, "order_id": 13, "qty": 23, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:37:17Z"}
+{"amount": 4961.02, "order_id": 14, "qty": 28, "status": "new", "updated_at": "2026-06-01T11:22:09Z"}
+{"amount": 1437.12, "note": null, "order_id": 15, "qty": 58, "shipped": true, "status": "active", "updated_at": "2026-06-01T11:49:34Z"}
+{"amount": 3138.32, "note": "gift", "order_id": 16, "qty": 36, "shipped": false, "status": "closed", "updated_at": "2026-06-01T11:10:46Z"}
+{"amount": 2597.87, "note": null, "order_id": 17, "qty": 18, "status": "closed", "updated_at": "2026-06-01T11:06:51Z"}
+{"amount": 1105.26, "note": null, "order_id": 18, "qty": 14, "status": "active", "updated_at": "2026-06-01T11:50:46Z"}
+{"amount": 3141.74, "order_id": 19, "qty": 79, "status": "new", "updated_at": "2026-06-01T11:28:37Z"}
+{"amount": 303.97, "order_id": 20, "qty": 34, "status": "closed", "updated_at": "2026-06-01T11:47:31Z"}
+{"amount": 787.42, "note": null, "order_id": 21, "qty": 64, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:29:54Z"}
+{"amount": 147.03, "order_id": 22, "qty": 46, "shipped": false, "status": "new", "updated_at": "2026-06-01T11:01:28Z"}
+{"amount": 4836.92, "note": null, "order_id": 23, "qty": 45, "status": "closed", "updated_at": "2026-06-01T11:07:01Z"}
+{"amount": 484.23, "note": null, "order_id": 24, "qty": 84, "status": "active", "updated_at": "2026-06-01T11:33:07Z"}
+{"amount": 1619.37, "order_id": 25, "qty": 11, "status": "new", "updated_at": "2026-06-01T11:27:01Z"}
+{"amount": 3007.34, "order_id": 26, "qty": 1, "status": "closed", "updated_at": "2026-06-01T11:39:29Z"}
+{"amount": 3142.33, "order_id": 27, "qty": 89, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:08:23Z"}
+{"amount": 2361.66, "order_id": 28, "qty": 59, "status": "new", "updated_at": "2026-06-01T11:39:36Z"}
+{"amount": 3220.96, "note": null, "order_id": 29, "qty": 17, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:39:32Z"}
+{"amount": 4685.25, "note": "fragile", "order_id": 30, "qty": 45, "status": "new", "updated_at": "2026-06-01T11:18:35Z"}
+{"amount": 4355.1, "order_id": 31, "qty": 21, "shipped": true, "status": "active", "updated_at": "2026-06-01T11:45:23Z"}
+{"amount": 4275.09, "note": "fragile", "order_id": 32, "qty": 41, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:20:33Z"}
+{"amount": 211.79, "note": null, "order_id": 33, "qty": 43, "status": "new", "updated_at": "2026-06-01T11:28:17Z"}
+{"amount": 805.48, "note": null, "order_id": 34, "qty": 11, "status": "active", "updated_at": "2026-06-01T11:16:16Z"}
+{"amount": 4958.9, "note": null, "order_id": 35, "qty": 1, "status": "closed", "updated_at": "2026-06-01T11:14:28Z"}
+{"amount": 3670.22, "note": null, "order_id": 36, "qty": 73, "status": "closed", "updated_at": "2026-06-01T11:52:08Z"}
+{"amount": 3664.95, "note": null, "order_id": 37, "qty": 83, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:28:26Z"}
+{"amount": 3304.41, "note": "fragile", "order_id": 38, "qty": 81, "status": "closed", "updated_at": "2026-06-01T11:51:43Z"}
+{"amount": 2767.87, "order_id": 39, "qty": 88, "status": "closed", "updated_at": "2026-06-01T11:04:47Z"}
+{"amount": 3452.68, "order_id": 40, "qty": 74, "status": "new", "updated_at": "2026-06-01T11:26:08Z"}

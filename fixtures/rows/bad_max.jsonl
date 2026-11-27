@@ -1,0 +1,6 @@
+{"amount": 2373.93, "order_id": 1, "qty": 5, "status": "new", "updated_at": "2026-06-01T11:17:25Z"}
+{"amount": 4279.06, "note": "fragile", "order_id": 2, "qty": 101, "shipped": false, "status": "active", "updated_at": "2026-06-01T11:16:22Z"}
+{"amount": 10000.01, "note": "fragile", "order_id": 3, "qty": 32, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:22:53Z"}
+{"amount": 1842.59, "note": null, "order_id": 1000001, "qty": 48, "status": "closed", "updated_at": "2026-06-01T11:46:04Z"}
+{"amount": 3631.91, "note": "rush", "order_id": 5, "qty": 92, "shipped": true, "status": "closed", "updated_at": "2026-06-01T11:07:14Z"}
+{"amount": 1829.42, "note": null, "order_id": 6, "qty": 5, "status": "closed", "updated_at": "2026-06-01T11:31:35Z"}

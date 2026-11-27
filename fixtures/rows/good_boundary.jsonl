@@ -1,0 +1,5 @@
+{"amount": 0, "order_id": 1, "qty": 1, "status": "new", "updated_at": "2026-06-01T11:00:00Z"}
+{"amount": 10000.0, "order_id": 1000000, "qty": 100, "status": "active", "updated_at": "2026-06-01T11:00:00Z"}
+{"amount": 0.0, "order_id": 2, "qty": 100, "status": "closed", "updated_at": "2026-06-01T11:00:01Z"}
+{"amount": 0.01, "order_id": 3, "qty": 99, "status": "new", "updated_at": "2026-06-01T11:59:59Z"}
+{"amount": 9999.99, "order_id": 4, "qty": 2, "status": "new", "updated_at": "2026-06-01T12:00:00Z"}

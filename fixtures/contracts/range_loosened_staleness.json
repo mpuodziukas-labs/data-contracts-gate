@@ -1,0 +1,53 @@
+{
+  "name": "orders",
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "int",
+      "required": true,
+      "key": true,
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "new",
+        "active",
+        "closed"
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "min": 0.0,
+      "max": 10000.0
+    },
+    {
+      "name": "qty",
+      "type": "int",
+      "required": true,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "shipped",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "updated_at",
+      "type": "date",
+      "required": true,
+      "max_staleness_seconds": 7200
+    }
+  ]
+}

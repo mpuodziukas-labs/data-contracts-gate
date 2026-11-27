@@ -1,0 +1,10 @@
+good	contracts/base.json	rows/good.jsonl	2026-06-01T12:00:00Z	-
+good_boundary	contracts/base.json	rows/good_boundary.jsonl	2026-06-01T12:00:00Z	-
+bad_type	contracts/base.json	rows/bad_type.jsonl	2026-06-01T12:00:00Z	2:qty:type,3:amount:type,4:order_id:type,5:updated_at:type
+bad_required	contracts/base.json	rows/bad_required.jsonl	2026-06-01T12:00:00Z	2:status:required,3:amount:required,4:updated_at:required
+bad_enum	contracts/base.json	rows/bad_enum.jsonl	2026-06-01T12:00:00Z	2:status:enum,3:status:enum
+bad_min	contracts/base.json	rows/bad_min.jsonl	2026-06-01T12:00:00Z	2:qty:min,3:amount:min,4:order_id:min
+bad_max	contracts/base.json	rows/bad_max.jsonl	2026-06-01T12:00:00Z	2:qty:max,3:amount:max,4:order_id:max
+bad_key	contracts/base.json	rows/bad_key.jsonl	2026-06-01T12:00:00Z	4:order_id:key
+bad_stale	contracts/base.json	rows/bad_stale.jsonl	2026-06-01T12:00:00Z	2:updated_at:stale,3:updated_at:stale
+bad_boundary	contracts/base.json	rows/bad_boundary.jsonl	2026-06-01T12:00:00Z	1:qty:min,2:qty:max,3:amount:min,4:amount:max,5:order_id:min,6:order_id:max,7:updated_at:stale
