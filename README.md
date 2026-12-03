@@ -19,7 +19,7 @@ python3 -I dcg.py diff fixtures/contracts/base.json fixtures/contracts/column_re
 python3 -I dcg.py check fixtures/contracts/base.json fixtures/rows/bad_enum.jsonl --now 2026-06-01T12:00:00Z
 ```
 
-`verify.py` runs the fixture tables, the hostile-input check, the boundary check, the command line check, the test run and the fixture file check, then the mutation check. It prints one line per item, ends with `VERIFY N/N` and exits 1 on any miss. The test run covers every test file except `tests/test_spec.py`, which runs `verify.py` itself, and a test file that executes zero tests fails. The mutation check scores each weakened copy against all of those checks, so a copy that only the command line check or the test run catches counts as killed. It needs Python 3.9 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored). Every script prints usage and exits 2 on an unknown argument.
+`verify.py` runs the fixture tables, the hostile-input check, the boundary check, the command line check, the test run and the fixture file check, then the mutation check. It prints one line per item, ends with `VERIFY N/N` and exits 1 on any miss. The test run covers every test file except `tests/test_spec.py`, which runs `verify.py` itself, and a test file that executes zero tests fails. The mutation check scores each weakened copy against all of those checks, so a copy that only the command line check or the test run catches counts as killed. It needs Python 3.10 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored). Every script prints usage and exits 2 on an unknown argument.
 
 `make_fixtures.py --write` rewrites every fixture from the seed. A check compares the files on disk to that output.
 
