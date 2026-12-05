@@ -2,7 +2,7 @@
 
 Proves: a contract check blocks breaking changes to a dataset before they ship, by diffing two contract versions class by class and by validating rows against a contract, and a mutation check shows that each change class, data rule and numeric boundary matters.
 
-A small data contract gate in standard-library Python. A contract is a JSON file that lists columns. The gate does two jobs: it compares an old contract to a new one and exits 1 on any breaking change, and it checks JSONL rows against one contract.
+A small data contract gate in standard-library Python. A contract is a JSON file that lists columns. The gate does two things: it compares an old contract to a new one and exits 1 on any breaking change, and it checks JSONL rows against one contract.
 
 This is not an implementation of the Open Data Contract Standard. The format is a small one of my own, chosen so every rule can be tested at its exact limit.
 
