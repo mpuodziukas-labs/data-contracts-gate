@@ -27,6 +27,14 @@ Audience: reviewers who want a runnable check of the idea, not a data platform.
 - R9 README line 1 is `# data-contracts-gate`, line 2 is blank, line 3 starts with `Proves: `. Its Results block equals the output of `verify.py`. It says once that the data is synthetic, says it is not an implementation of the Open Data Contract Standard, and lists what is not checked. Every figure in its prose appears in the verify output, except the version in "Python X.Y or newer", which must equal the oldest version in the CI matrix.
 - R10 Every file is ASCII only. Python files import the standard library only, with no network module. No file names an internal tool, path or person.
 
+## Commands
+
+| Check | Command |
+|---|---|
+| All requirements | `make verify` |
+| Test files | `make test` |
+| Mutation check | `make mutants` |
+
 ## Out of scope
 
 Real datasets, a registry, notification routing, semantic checks, patterns, nested data, other time zones, any claim of conformance to a published standard.
