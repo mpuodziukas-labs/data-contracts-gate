@@ -212,7 +212,7 @@ class TestReadme(unittest.TestCase):
         lines = readme().splitlines()
         self.assertEqual(lines[0], "# data-contracts-gate")
         self.assertEqual(lines[1], "")
-        self.assertTrue(lines[2].startswith("Proves: "))
+        self.assertTrue(lines[2].startswith("Shows: "))
 
     def test_R9_results_block_equals_verify_output(self):
         _, out = verify_once()
