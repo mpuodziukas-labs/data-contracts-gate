@@ -8,4 +8,4 @@
 | 2026-12-13 | build: Makefile with test, mutants and verify targets; SPEC lists the three commands |
 ## Unreleased
 - docs: plain wording in README (2026-12-14)
-
+- docs: selftest make target runs mutants.py, named in the README Quickstart (2026-12-15)

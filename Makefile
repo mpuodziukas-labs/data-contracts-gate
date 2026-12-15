@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: test mutants verify
+.PHONY: test mutants verify selftest
 
 test:
 	$(PY) -m unittest discover -s tests -p "test_*.py"
@@ -10,3 +10,5 @@ mutants:
 
 verify:
 	$(PY) -I verify.py
+
+selftest: mutants
