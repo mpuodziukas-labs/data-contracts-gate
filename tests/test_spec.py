@@ -233,6 +233,7 @@ class TestReadme(unittest.TestCase):
     def test_R9_every_prose_figure_appears_in_verify_output(self):
         _, out = verify_once()
         text = re.sub(r"```.*?```", "", readme(), flags=re.S)
+        text = re.sub(r"<!--.*?-->|`[^`\n]+`", "", text)  # comments and inline commands are not prose figures
         text = re.sub(r"Python [0-9]+\.[0-9]+ or newer", "", text)  # pinned against ci.yml below
         figures = set(re.findall(r"[0-9]+", text))
         allowed = set(re.findall(r"[0-9]+", out)) | {"0", "1", "2"}

@@ -1,10 +1,29 @@
 # data-contracts-gate
 
-Shows: a contract check blocks breaking changes to a dataset before they ship, by diffing two contract versions class by class and by validating rows against a contract, and a mutation check shows that each change class, data rule and numeric boundary matters.
+Shows: a contract check blocks breaking changes to a dataset before they ship. It diffs two contract versions class by class and validates rows against a contract. A mutation check shows that each change class, data rule and numeric boundary matters.
 
-A small data contract gate in standard-library Python. A contract is a JSON file that lists columns. The gate does two things: it compares an old contract to a new one and exits 1 on any breaking change, and it checks JSONL rows against one contract.
+<!-- if-then:begin sha=1f754347 -->
+Blocks a breaking change between two versions of a dataset contract.
 
-This is not an implementation of the Open Data Contract Standard. The format is a small one of my own, chosen so every rule can be tested at its exact limit.
+| if | then | expect |
+|---|---|---|
+| you want to see the bundled planted contract column_removed fail the diff | run `python3 -I dcg.py diff fixtures/contracts/base.json fixtures/contracts/column_removed.json` | exit 1, last lines below |
+
+```text
+BREAKING column_removed note: column no longer present
+diff: 1 breaking, 0 compatible
+```
+
+| caught | limit |
+|---|---|
+| 1 breaking change: column_removed (column no longer present); 0 compatible | The contract format is a small custom one, not the Open Data Contract Standard, and the gate reads whole files into memory. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
+
+A small data contract gate in standard-library Python. A contract is a JSON file that lists columns. The gate does two things. It compares an old contract to a new one and exits 1 on any breaking change. It checks JSONL rows against one contract.
+
+This is not an implementation of the Open Data Contract Standard. The format is a small one of my own. I chose it so a test can reach every rule at its exact limit.
 
 ## Honesty Statement
 
@@ -19,7 +38,7 @@ python3 -I dcg.py diff fixtures/contracts/base.json fixtures/contracts/column_re
 python3 -I dcg.py check fixtures/contracts/base.json fixtures/rows/bad_enum.jsonl --now 2026-06-01T12:00:00Z
 ```
 
-`verify.py` runs the fixture tables, the hostile-input check, the boundary check, the command line check, the test run and the fixture file check, then the mutation check. It prints one line per item, ends with `VERIFY N/N` and exits 1 on any miss. The test run covers every test file except `tests/test_spec.py`, which runs `verify.py` itself, and a test file that executes zero tests fails. The mutation check scores each weakened copy against all of those checks, so a copy that only the command line check or the test run catches counts as killed. It needs Python 3.10 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored). Every script prints usage and exits 2 on an unknown argument.
+`verify.py` runs the fixture tables, the hostile-input check, the boundary check, the command line check, the test run and the fixture file check. It then runs the mutation check. It prints one line per item, ends with `VERIFY N/N` and exits 1 on any miss. The test run covers every test file except `tests/test_spec.py`, which runs `verify.py` itself, and a test file that executes zero tests fails. The mutation check scores each weakened copy against all of those checks. A copy that only the command line check or the test run catches counts as killed. It needs Python 3.10 or newer and no network. The check writes mutant copies of the engine to `.tmp/` (gitignored). Every script prints usage and exits 2 on an unknown argument.
 
 The selftest is `make selftest`, which runs `mutants.py`, the planted-breakage run.
 
@@ -39,9 +58,9 @@ The selftest is `make selftest`, which runs `mutants.py`, the planted-breakage r
 ```
 
 - Types are string, int, float, bool and date. A date is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SSZ`, read as UTC.
-- `required` is mandatory on every column. `enum` is allowed on string and int columns, `min` and `max` on int and float columns, `max_staleness_seconds` on date columns.
+- `required` is mandatory on every column. The contract allows `enum` on string and int columns, `min` and `max` on int and float columns, and `max_staleness_seconds` on date columns.
 - A key column must be required and be an int, string or date. Several key columns form one composite key.
-- Unknown keys at the top level or in a column, duplicate column names, bool bounds, non-finite or oversized limits and `min` above `max` are rejected. `min` equal to `max` is valid.
+- The gate rejects unknown keys at the top level or in a column. It rejects duplicate column names, bool bounds, non-finite or oversized limits and `min` above `max`. `min` equal to `max` is valid.
 - A column or contract name starts with a letter or underscore, uses only letters, digits and underscores, and may not end in a newline.
 - `max_staleness_seconds` of zero is valid: a value at or after the reference time passes and a value one second older fails.
 
@@ -185,17 +204,17 @@ VERIFY 8/8
 ## What is not checked
 
 - This is not an implementation of the Open Data Contract Standard, and a file written for that standard will not load here.
-- Semantic meaning of a column. A rename that keeps the meaning is flagged as breaking, and a change that keeps the type but changes the meaning is not seen.
-- A rename is detected only when the old and new column are identical apart from the name. A rename combined with another change shows as a removal plus an addition.
+- Semantic meaning of a column. The gate flags a rename that keeps the meaning as breaking. It does not see a change that keeps the type but changes the meaning.
+- The gate detects a rename only when the old and new column are identical apart from the name. A rename combined with another change shows as a removal plus an addition.
 - Two unrelated columns with the same attributes read as a rename. The gate cannot tell a removal plus an addition from a rename when the definitions match.
 - Column order and the order of composite key columns are not compared. A change of either reports no change.
-- A date key written once as a plain date and once as a full timestamp for the same day is read as two different keys, so it is not a duplicate.
-- A rows file with a trailing blank line, or with a byte order mark at the start, is rejected as bad input.
+- A date key written once as a plain date and once as a full timestamp for the same day is read as two different keys. It is not a duplicate.
+- The gate rejects as bad input a rows file with a trailing blank line, or with a byte order mark at the start.
 - Patterns, string length, nested or array values, null handling beyond required, foreign keys and cross-column rules.
-- Future timestamps. Only age beyond the limit is flagged.
+- Future timestamps. The gate flags only age beyond the limit.
 - Time zones other than UTC, and leap seconds.
 - Data volume, distribution drift and row counts.
-- Extra columns in a row that the contract does not name are ignored.
+- The gate ignores extra columns in a row that the contract does not name.
 - Who is allowed to change a contract, and whether a consumer actually breaks.
 
 ## Limitations
